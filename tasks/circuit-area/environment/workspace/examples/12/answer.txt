@@ -1,0 +1,12 @@
+inputs: s0 s1 i0 i1
+outputs: n0 n1 o
+t1 = NOT(i0)
+t2 = NOR(i1, t1)
+t3 = NOT(s1)
+t4 = NAND(i1, i0)
+t5 = OAI21(i1, s0, t4)
+n0 = OAI21(t2, t3, t5)
+o = NOT(s0)
+t6 = NAND(t3, o)
+t7 = OAI21(i0, s1, s0)
+n1 = OAI21(t6, t2, t7)

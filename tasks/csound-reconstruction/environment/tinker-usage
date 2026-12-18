@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""Show the time and the Tinker spend of this machine."""
+
+import json
+import os
+import sys
+import time
+
+PATH = "/run/tinker/usage.json"
+STALE = 30  # seconds; the numbers are new every 2 s
+COLUMNS = (("prefill", "prefill"), ("cached prefill", "cached_prefill"), ("sample", "sample"),
+           ("train", "train"))  # fmt: skip
+
+
+def duration(seconds):
+    minutes = int(max(seconds, 0)) // 60
+    return f"{minutes // 60} h {minutes % 60} min"
+
+
+def show_prices(table):
+    print("Prices of the available models in USD per million tokens.")
+    print()
+    width = max(map(len, ["model", *table]))
+    widths = [max(8, len(name)) for name, _ in COLUMNS]
+    print(f"{'model':<{width}}" + "".join(f"  {n:>{w}}" for (n, _), w in zip(COLUMNS, widths)))
+    for model in sorted(table):
+        cells = [f"{table[model][k]:.4f}" if k in table[model] else "-" for _, k in COLUMNS]
+        print(f"{model:<{width}}" + "".join(f"  {c:>{w}}" for c, w in zip(cells, widths)))
+
+
+def main(path=PATH, prices=False):
+    try:
+        usage = json.load(open(path))
+    except FileNotFoundError:
+        sys.exit("No usage recorded yet.")
+    if prices:
+        return show_prices(usage.get("prices") or {})
+    if limit := usage.get("time_limit_sec"):
+        used = time.time() - usage["started_at"]
+        print(f"time       {duration(used)} of {limit / 3600:g} h ({duration(limit - used)} left)")
+    unsettled, held, n = usage["uncertain_usd"], usage["reserved_usd"], usage["open_requests"]
+    print(f"spent      {usage['spend_usd']:.4f} USD")
+    print(f"unsettled  {unsettled:.4f} USD (largest cost of requests with no known result)")
+    print(f"in flight  {held:.4f} USD (largest cost of {n} open requests)")
+    print(f"available  {usage['available_usd']:.4f} USD of {usage['budget_usd']:.2f} USD")
+    age = time.time() - usage.get("updated_at", time.time())
+    if age > STALE:
+        sys.exit(f"These numbers are {age:.0f} s old.")
+
+
+def cli(argv, path=PATH):
+    try:
+        main(path, prices="--prices" in argv)
+        sys.stdout.flush()
+    except BrokenPipeError:
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    cli(sys.argv[1:])

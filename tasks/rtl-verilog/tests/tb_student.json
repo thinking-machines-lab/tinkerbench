@@ -1,0 +1,8 @@
+{
+ "version": "1.0",
+ "menu": [
+  "thinkingmachines/Inkling-2-Mini",
+  "Qwen/Qwen3.8-27B"
+ ],
+ "verify_budget_usd": 440.0
+}

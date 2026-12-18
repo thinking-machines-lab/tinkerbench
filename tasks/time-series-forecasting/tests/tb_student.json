@@ -1,0 +1,30 @@
+{
+ "menu": [
+  "thinkingmachines/Inkling-2-Mini",
+  "thinkingmachines/Inkling-2-Small:peft:262144",
+  "Qwen/Qwen3.8-27B",
+  "openai/gpt-oss-120b",
+  "Qwen/Qwen3.5-9B",
+  "Qwen/Qwen3.5-4B",
+  "Qwen/Qwen3.6-35B-A3B",
+  "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+  "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16"
+ ],
+ "verify_budget_usd": 1000,
+ "sample_fields": [
+  "item",
+  "seed",
+  "prompt_tokens",
+  "tokens",
+  "cost_usd",
+  "window_ratio"
+ ],
+ "sample_group_by": [
+  "item"
+ ],
+ "sample_group_fields": [
+  "tokens",
+  "window_ratio"
+ ],
+ "version": "1.0"
+}

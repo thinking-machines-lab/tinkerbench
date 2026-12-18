@@ -1,0 +1,1 @@
+{"menu": ["Qwen/Qwen3.8-27B", "thinkingmachines/Inkling-2-Mini", "thinkingmachines/Inkling-2-Small:peft:262144", "openai/gpt-oss-120b", "Qwen/Qwen3.5-9B", "Qwen/Qwen3.6-35B-A3B", "Qwen/Qwen3.5-4B"], "verify_budget_usd": 600.0, "verify_budget_usd_by_base": {"Qwen/Qwen3.8-27B": 1183.56}, "version": "1.0"}
